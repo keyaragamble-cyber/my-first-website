@@ -313,3 +313,25 @@ body {
     overflow-x: hidden;
 }
 
+.error-message {
+    display: none;
+    color: red;
+    font-size: 14px;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid #333;
+}
+
+#fun-facts {
+    text-align: center;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+#factDisplay {
+    margin-top: 15px;
+    font-weight: 500;
+}
+
