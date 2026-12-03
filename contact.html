@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f0f5;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #493653;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            background-color: #493653;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #735580;
+        }
+
+        .error {
+            color: #b00020;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .success {
+            color: green;
+            margin-top: 15px;
+        }
+
+        #advice {
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #f4f0f5;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+                margin: 10px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Contact Me</h1>
+    <p>Please complete the form below.</p>
+
+    <form id="contactForm" novalidate>
+
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required>
+        <div class="error" id="nameError"></div>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required>
+        <div class="error" id="emailError"></div>
+
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" required>
+        <div class="error" id="subjectError"></div>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+        <div class="error" id="messageError"></div>
+
+        <button type="submit">Submit Form</button>
+
+        <div id="formSuccess" class="success" role="status" aria-live="polite"></div>
+
+    </form>
+
+    <hr>
+
+    <h2>Daily Advice</h2>
+    <p>Click below to get a random piece of advice!</p>
+
+    <button type="button" id="adviceButton">Get Advice</button>
+
+    <div id="advice" aria-live="polite">
+        Your advice will appear here.
+    </div>
+
+</div>
+
+<script>
+    const form = document.getElementById("contactForm");
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let isValid = true;
+
+        // Clear previous error messages
+        document.querySelectorAll(".error").forEach(function(error) {
+            error.textContent = "";
+        });
+
+        document.getElementById("formSuccess").textContent = "";
+
+        // Get form values
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const subject = document.getElementById("subject").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        // Check empty fields
+        if (name === "") {
+            document.getElementById("nameError").textContent =
+                "Please enter your name.";
+            isValid = false;
+        }
+
+        if (email === "") {
+            document.getElementById("emailError").textContent =
+                "Please enter your email.";
+            isValid = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            document.getElementById("emailError").textContent =
+                "Please enter a valid email address.";
+            isValid = false;
+        }
+
+        if (subject === "") {
+            document.getElementById("subjectError").textContent =
+                "Please enter a subject.";
+            isValid = false;
+        }
+
+        if (message === "") {
+            document.getElementById("messageError").textContent =
+                "Please enter a message.";
+            isValid = false;
+        }
+
+        // Show success message
+        if (isValid) {
+            document.getElementById("formSuccess").textContent =
+                "Your form passed validation! Thank you.";
+
+            form.reset();
+        }
+    });
+
+    // Automatically clear errors when user starts correcting a field
+    document.querySelectorAll("#contactForm input, #contactForm textarea")
+        .forEach(function(field) {
+
+            field.addEventListener("input", function() {
+                document.getElementById(field.id + "Error").textContent = "";
+                document.getElementById("formSuccess").textContent = "";
+            });
+        });
+
+    // Bonus: Fetch advice from a free public API
+    document.getElementById("adviceButton").addEventListener("click", function() {
+
+        const adviceBox = document.getElementById("advice");
+
+        adviceBox.textContent = "Loading advice...";
+
+        fetch("https://api.adviceslip.com/advice")
+            .then(function(response) {
+                if (!response.ok) {
+                    throw new Error("Something went wrong.");
+                }
+                return response.json();
+            })
+            .then(function(data) {
+                adviceBox.textContent = data.slip.advice;
+            })
+            .catch(function(error) {
+                adviceBox.textContent =
+                    "Sorry, advice could not be loaded. Please try again.";
+            });
+    });
+</script>
+
+</body>
+</html>
