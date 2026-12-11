@@ -347,4 +347,7 @@ textarea:focus {
     border-radius: 10px;
     border: 2px solid #493653;
 }
-
+button:focus-visible {
+    outline: 3px solid #1D3557;
+    outline-offset: 4px;
+}
