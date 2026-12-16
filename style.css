@@ -347,7 +347,58 @@ textarea:focus {
     border-radius: 10px;
     border: 2px solid #493653;
 }
-button:focus-visible {
-    outline: 3px solid #1D3557;
-    outline-offset: 4px;
+
+/* Animated Pastel Background */
+body {
+    background: linear-gradient(
+        -45deg,
+        #D8B4FE,
+        #FFD6E8,
+        #D1F2D6,
+        #D6E8FF
+    );
+    background-size: 400% 400%;
+    animation: pastelMove 15s ease infinite;
 }
+
+@keyframes pastelMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Moving Pastel Background */
+body {
+    background: linear-gradient(
+        -45deg,
+        #D8B4FE,
+        #FFD6E8,
+        #D1F2D6,
+        #D6E8FF
+    );
+
+    background-size: 400% 400%;
+    animation: pastelMove 15s ease infinite;
+}
+
+@keyframes pastelMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Accessibility: reduce motion when requested */
+@media (prefers-reduced-motion: reduce) {
+    body {
+        animation: none;
+    }
+}
+
